@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syntaur - Investment Opportunity</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --accent: #c84b1e;
+    --gold: #b8922a;
+    --muted: #6b6660;
+    --rule: #d4cec4;
+    --highlight: #e8f4e8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 48px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+    gap: 24px;
+  }
+  .logo-block .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .logo-block h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .logo-block h1 span { color: var(--accent); }
+  .header-meta {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── Section headings ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  /* ── Thesis block ── */
+  .thesis {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .thesis::before {
+    content: '"';
+    font-family: 'DM Serif Display', serif;
+    font-size: 120px;
+    color: var(--accent);
+    position: absolute;
+    top: -20px;
+    left: 24px;
+    line-height: 1;
+    opacity: 0.6;
+  }
+  .thesis p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    line-height: 1.55;
+    padding-left: 40px;
+    color: #f5f0e8;
+  }
+
+  /* ── Three-column KPI row ── */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 32px;
+  }
+  .kpi {
+    background: var(--paper);
+    padding: 20px 24px;
+  }
+  .kpi .number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .kpi .number.up { color: #2a7a2a; }
+  .kpi .number.accent { color: var(--accent); }
+  .kpi .kpi-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .kpi .kpi-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── Two-column layout ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+  .col-block {
+    border-top: 2px solid var(--ink);
+    padding-top: 16px;
+  }
+
+  p { margin-bottom: 10px; color: #3a3530; }
+
+  /* ── Financial table ── */
+  .fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .fin-table th {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 6px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fin-table th:first-child { text-align: left; }
+  .fin-table td {
+    padding: 7px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fin-table td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; }
+  .fin-table tr.highlight td { background: var(--highlight); font-weight: 500; }
+  .fin-table .accent-val { color: var(--accent); font-weight: 500; }
+  .fin-table .green-val { color: #2a7a2a; font-weight: 500; }
+
+  /* ── Opportunity table ── */
+  .opp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .opp-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--ink);
+  }
+  .opp-table th.r { text-align: right; }
+  .opp-table td {
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+  .opp-table td.r { text-align: right; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .opp-table .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tag-low { background: #fde8e0; color: var(--accent); }
+  .tag-mid { background: #fef6e0; color: var(--gold); }
+  .tag-high { background: var(--highlight); color: #2a7a2a; }
+  .tag-made { background: var(--ink); color: var(--paper); }
+  .margin-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .margin-bar { height: 6px; border-radius: 2px; background: var(--rule); flex: 1; max-width: 80px; }
+  .margin-fill { height: 100%; border-radius: 2px; }
+  .fill-low { background: var(--accent); }
+  .fill-mid { background: var(--gold); }
+  .fill-high { background: #4a9a4a; }
+  .fill-made { background: var(--ink); }
+  .margin-num { font-family: 'DM Mono', monospace; font-size: 11px; min-width: 44px; }
+
+  /* ── Investment ask ── */
+  .ask-block {
+    border: 2px solid var(--ink);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .ask-item .ask-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .ask-item .ask-for {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .ask-divider {
+    border: none;
+    border-left: 1px solid var(--rule);
+  }
+
+  /* ── Projection scenario ── */
+  .scenario {
+    background: #1a1a16;
+    color: var(--paper);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+  }
+  .scenario .section-label { color: #c84b1e; }
+  .scenario h2 { color: var(--paper); }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .scenario-col {
+    border-top: 1px solid #444;
+    padding-top: 12px;
+  }
+  .scenario-col .s-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .scenario-col .s-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .scenario-col .s-desc {
+    font-size: 11px;
+    color: #aaa;
+    line-height: 1.4;
+  }
+  .scenario-col.active .s-val { color: #6fcf6f; }
+  .scenario-col.active .s-label { color: #6fcf6f; }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body { padding: 24px; font-size: 12px; }
+    .thesis p { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-block">
+    <div class="label">Investment Overview - Confidential</div>
+    <h1>Syn<span>taur</span></h1>
+  </div>
+  <div class="header-meta">
+    Syntaur LLC<br>
+    Vintage Synthesizer Parts<br>
+    April 2026
+  </div>
+</header>
+
+<!-- Thesis -->
+<div class="thesis">
+  <p>Syntaur holds a near-monopoly position in the vintage synthesizer parts market. The investment thesis is simple: the company has already proven that manufacturing its own parts at 80–92% margins is viable. Additional capital and a dedicated R&amp;D role accelerates the conversion of its highest-volume, lowest-margin SKUs into in-house manufactured products - doubling cash flow without increasing revenue.</p>
+</div>
+
+<!-- KPIs -->
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="number">$1.37M</div>
+    <div class="kpi-label">2025 Revenue</div>
+    <div class="kpi-sub">↑ 13.8% from $1.20M in 2024</div>
+  </div>
+  <div class="kpi">
+    <div class="number up">~$318K</div>
+    <div class="kpi-label">2026 Projected Net Profit</div>
+    <div class="kpi-sub">Jan/Feb 2026 averaging $26.5K/mo (~19.5% margin)</div>
+  </div>
+  <div class="kpi">
+    <div class="number accent">3,000+</div>
+    <div class="kpi-label">Keyboard Models Covered</div>
+    <div class="kpi-sub">Dominant catalog depth; no direct competitor</div>
+  </div>
+</div>
+
+<!-- Two column: story + financials -->
+<div class="two-col">
+
+  <div class="col-block">
+    <div class="section-label">The Business</div>
+    <h2>Monopoly position, expanding moat</h2>
+    <p>Syntaur is the primary source for vintage synthesizer parts globally. The catalog spans 3,000+ keyboard models, with demand driven by a large base of musicians and technicians maintaining instruments that have no alternative parts source.</p>
+    <p>The company uses customer "wish-list" data to identify which out-of-production parts have sufficient demand to justify remanufacturing - giving it a proprietary demand signal competitors cannot replicate.</p>
+    <p>In 2025, Syntaur deliberately compressed short-term profitability to fund: expanded staffing with competitive salaries, a formalized LLC structure with proper rent accounting ($108K/year), and aggressive investment in remanufactured parts. Margins are now recovering sharply into 2026.</p>
+  </div>
+
+  <div class="col-block">
+    <div class="section-label">Financial Performance</div>
+    <h2>The 2025 dip explained</h2>
+    <table class="fin-table">
+      <thead>
+        <tr>
+          <th>Year / Period</th>
+          <th>Revenue</th>
+          <th>Net Profit</th>
+          <th>Margin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2024</td>
+          <td>$1,203,711</td>
+          <td>$283,317</td>
+          <td class="green-val">23.5%</td>
+        </tr>
+        <tr>
+          <td>2025 (reinvest yr)</td>
+          <td>$1,365,769</td>
+          <td>$97,857</td>
+          <td class="accent-val">7.2%</td>
+        </tr>
+        <tr class="highlight">
+          <td>Jan 2026</td>
+          <td>$143,407</td>
+          <td>$26,532</td>
+          <td class="green-val">18.5%</td>
+        </tr>
+        <tr class="highlight">
+          <td>Feb 2026</td>
+          <td>$128,813</td>
+          <td>$26,467</td>
+          <td class="green-val">20.6%</td>
+        </tr>
+        <tr>
+          <td>2026 Projected</td>
+          <td>~$1,600,000</td>
+          <td>~$318,000</td>
+          <td class="green-val">~19.9%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px; color:var(--muted);">2025 margin compression was intentional: $108K in new rent (structural), +30.8% payroll increase, and ~$125K incremental inventory including $65K in high-value keyboard refurb projects (CS80 ×2, DX1).</p>
+  </div>
+
+</div>
+
+<!-- Proof of concept -->
+<div class="col-block" style="border-top: 2px solid var(--ink); padding-top:16px; margin-bottom:32px;">
+  <div class="section-label">Proof of Concept - Remanufacturing Already Works</div>
+  <h2>Two live examples generating 80-92% margins today</h2>
+  <p style="margin-bottom:16px;">Before asking for investment, Syntaur has already validated the model with its own capital. These items are consistent top-sellers with verified margin data from 2025 order history:</p>
+
+  <table class="opp-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Units Sold '25</th>
+        <th class="r">Sell Price</th>
+        <th class="r">Unit Cost</th>
+        <th>Margin</th>
+        <th class="r">Annual Profit</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hammer weight, white key - Roland</strong></td>
+        <td>871</td>
+        <td class="r">$16.95</td>
+        <td class="r">$3.20</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-made" style="width:81%"></div></div>
+            <span class="margin-num">81.1%</span>
+          </div>
+        </td>
+        <td class="r"><strong>$11,976</strong></td>
+        <td><span class="tag tag-made">Syntaur Mfg</span></td>
+      </tr>
+      <tr>
+        <td><strong>Hammer weight, black key - Roland</strong></td>
+        <td>433</td>
+        <td class="r">$16.95</td>
+        <td class="r">$3.65</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-made" style="width:78%"></div></div>
+            <span class="margin-num">78.5%</span>
+          </div>
+        </td>
+        <td class="r"><strong>$5,759</strong></td>
+        <td><span class="tag tag-made">Syntaur Mfg</span></td>
+      </tr>
+      <tr>
+        <td>Contact strip, 12-note #4156</td>
+        <td>959</td>
+        <td class="r">$11–12.95</td>
+        <td class="r">$0.98</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-high" style="width:92%"></div></div>
+            <span class="margin-num">91–92%</span>
+          </div>
+        </td>
+        <td class="r"><strong>~$10,700</strong></td>
+        <td><span class="tag tag-high">Tada (OEM)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Opportunity table -->
+<div class="col-block" style="border-top: 2px solid var(--ink); padding-top:16px; margin-bottom:32px;">
+  <div class="section-label">Investment Thesis - SKU-Level Opportunity</div>
+  <h2>Top-volume items with the largest margin expansion potential</h2>
+  <p style="margin-bottom:16px;">From 2025 order data, the following high-volume items are currently sourced externally at margins well below what Syntaur achieves on manufactured parts. These are the prime candidates for in-house R&amp;D and 3D printing / tooling investment:</p>
+
+  <table class="opp-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Units '25</th>
+        <th>Current Supplier</th>
+        <th class="r">Price</th>
+        <th>Current Margin</th>
+        <th class="r">Current Profit</th>
+        <th class="r">At 80% Margin</th>
+        <th class="r">Delta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hammer cap, Casio white key</strong></td>
+        <td>819</td>
+        <td>Casio (OEM)</td>
+        <td class="r">$2.95</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-low" style="width:32%"></div></div>
+            <span class="margin-num accent-val">31.9%</span>
+          </div>
+        </td>
+        <td class="r">$770</td>
+        <td class="r">$1,933</td>
+        <td class="r green-val"><strong>+$1,163</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Hammer cap, Casio black key</strong></td>
+        <td>350</td>
+        <td>Casio (OEM)</td>
+        <td class="r">$2.95</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-low" style="width:32%"></div></div>
+            <span class="margin-num accent-val">31.9%</span>
+          </div>
+        </td>
+        <td class="r">$329</td>
+        <td class="r">$826</td>
+        <td class="r green-val"><strong>+$497</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Contact strip (AMS-sourced)</strong></td>
+        <td>402</td>
+        <td>American Music &amp; Sound</td>
+        <td class="r">$9.95</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-low" style="width:47%"></div></div>
+            <span class="margin-num accent-val">46.5%</span>
+          </div>
+        </td>
+        <td class="r">$1,861</td>
+        <td class="r">$3,200</td>
+        <td class="r green-val"><strong>+$1,339</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Keybed cushion, 88-note - Yamaha</strong></td>
+        <td>192</td>
+        <td>Yamaha (OEM)</td>
+        <td class="r">$34.95</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-mid" style="width:58%"></div></div>
+            <span class="margin-num" style="color:var(--gold)">58.1%</span>
+          </div>
+        </td>
+        <td class="r">$3,898</td>
+        <td class="r">$5,368</td>
+        <td class="r green-val"><strong>+$1,471</strong></td>
+      </tr>
+      <tr>
+        <td>Encoder knob, Nord (×2 SKUs)</td>
+        <td>582</td>
+        <td>American Music &amp; Sound</td>
+        <td class="r">~$10.45</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-mid" style="width:66%"></div></div>
+            <span class="margin-num" style="color:var(--gold)">66.3%</span>
+          </div>
+        </td>
+        <td class="r">$4,010</td>
+        <td class="r">$4,850</td>
+        <td class="r green-val"><strong>+$840</strong></td>
+      </tr>
+      <tr>
+        <td>Key actuator pad, Yamaha</td>
+        <td>463</td>
+        <td>Yamaha (OEM)</td>
+        <td class="r">$2.95</td>
+        <td>
+          <div class="margin-bar-wrap">
+            <div class="margin-bar"><div class="margin-fill fill-mid" style="width:62%"></div></div>
+            <span class="margin-num" style="color:var(--gold)">61.7%</span>
+          </div>
+        </td>
+        <td class="r">$843</td>
+        <td class="r">$1,093</td>
+        <td class="r green-val"><strong>+$250</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:11px; color:var(--muted); margin-top:8px;">These six SKUs alone represent <strong>+$5,560 in annual profit uplift</strong> if converted to in-house manufacturing at 80% margin. This analysis covers only top-200 SKUs by 2025 volume. The full catalog contains hundreds of additional candidates. Scale the R&amp;D systematically and the compound effect is substantial.</p>
+</div>
+
+<!-- Investment ask -->
+<div class="col-block" style="border-top: 2px solid var(--ink); padding-top:16px; margin-bottom:24px;">
+  <div class="section-label">The Ask</div>
+  <h2>What investment enables</h2>
+</div>
+<div class="ask-block">
+  <div class="ask-item">
+    <div class="ask-amount">3D Printing</div>
+    <div class="ask-for">Industrial-grade resin/SLA printer(s) for precision small parts. Eliminates tooling fees for initial R&amp;D runs. Enables rapid prototyping before committing to full production tooling.</div>
+  </div>
+  <hr class="ask-divider">
+  <div class="ask-item">
+    <div class="ask-amount">R&amp;D Role</div>
+    <div class="ask-for">A dedicated employee whose sole focus is: ranking SKUs by volume × margin gap, evaluating printability and manufacturability, and managing the tooling-to-production pipeline.</div>
+  </div>
+  <hr class="ask-divider">
+  <div class="ask-item">
+    <div class="ask-amount">Tooling Capital</div>
+    <div class="ask-for">First-run tooling for the highest-priority SKUs identified through data analysis. Once tooling costs are recovered (typically on first production run), each item becomes permanently high-margin.</div>
+  </div>
+</div>
+
+<!-- Projection scenario -->
+<div class="scenario">
+  <div class="section-label">Projection Scenario</div>
+  <h2 style="font-size:18px;">Revenue flat at $1.6M - margin expansion drives the return</h2>
+  <div class="scenario-grid">
+    <div class="scenario-col">
+      <div class="s-label">Today (Baseline)</div>
+      <div class="s-val">~20%</div>
+      <div class="s-desc">Current blended margin on recovering trajectory. ~$318K net on $1.6M projected revenue.</div>
+    </div>
+    <div class="scenario-col active">
+      <div class="s-label">Year 2 w/ Investment</div>
+      <div class="s-val">~32%</div>
+      <div class="s-desc">Top-50 SKU candidates converted to in-house manufacturing. Same revenue, significantly higher cash flow.</div>
+    </div>
+    <div class="scenario-col">
+      <div class="s-label">Year 3–4 Potential</div>
+      <div class="s-val">~45%</div>
+      <div class="s-desc">Systematic R&amp;D flywheel running. Manufactured parts catalog displacing OEM sourcing across most major SKUs.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Structural advantages -->
+<div class="two-col">
+  <div class="col-block">
+    <div class="section-label">Why This Works</div>
+    <h2>Demand signal others don't have</h2>
+    <p>Syntaur's wishlist system captures demand for products that don't yet exist in their catalog. This is a proprietary data asset: the company knows exactly which out-of-production parts have sufficient buyer intent to justify the R&amp;D investment before spending a dollar on tooling.</p>
+    <p>Combined with dominant catalog depth (3,000+ models), customer loyalty, and no meaningful direct competitor, the manufactured parts business is exceptionally defensible. Once Syntaur manufactures an item, it is the only source.</p>
+  </div>
+  <div class="col-block">
+    <div class="section-label">Risk Profile</div>
+    <h2>Low downside, asymmetric upside</h2>
+    <p>The investment is not in customer acquisition, marketing, or unproven demand - Syntaur already has the customers and the sales data. The investment is in cost structure optimization on existing, proven revenue.</p>
+    <p>Even partial execution (converting the top 20 SKUs) produces meaningful cash flow improvement. The company is profitable without the investment; investment accelerates a trajectory already underway.</p>
+  </div>
+</div>
+
+<footer>
+  <span>Syntaur LLC · Confidential</span>
+  <span>Data sourced from 2024–2026 P&amp;L statements and 2025 order database</span>
+  <span>April 2026</span>
+</footer>
+
+</body>
+</html>
